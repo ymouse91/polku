@@ -4,6 +4,8 @@ body{margin:auto;max-width:1180px;padding:0 4vw;min-height:100svh;background:rad
 header,.row,#card,#targets,#progress{display:flex;align-items:center;justify-content:space-between;gap:8px}
 header{font-weight:750;font-size:28px;letter-spacing:-1px;padding:22px 0;border-bottom:1px solid var(--line)}
 header img{margin-left:-6px}
+.brand{white-space:nowrap}
+.brand small{font-size:.6em;letter-spacing:0;font-weight:600}
 button{font:600 15px 'Segoe UI',sans-serif;color:inherit;background:#233143;border:1px solid #405065;cursor:pointer;padding:0 16px;height:46px;border-radius:13px;touch-action:manipulation}
 button:hover:enabled{filter:brightness(1.13)}
 button:disabled{opacity:.45;cursor:default}
