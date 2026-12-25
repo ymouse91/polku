@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101924">
+<title>Polku – yksin ja yhdessä</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon192.png">
+<link rel="icon" href="icon192.png">
+<link rel="stylesheet" href="style.css">
+<header>
+  <img src="icon192.png" width="46" alt="">Polku
+  <button id="multi">Moninpeli</button>
+  <button id="help" aria-label="Peliohjeet"><span>?</span> Ohjeet</button>
+  <button id="reset">↻　Uusi peli</button>
+</header>
+<div id="notice" role="status"></div>
+<main>
+  <section class="field">
+    <svg id="board" viewBox="-316 -290 632 580" aria-label="Pelilauta"></svg>
+    <div id="hint" role="status"></div>
+  </section>
+  <aside>
+    <section class="panel" id="standings" hidden></section>
+    <section class="panel">
+      <div class="row"><strong id="round"></strong><small id="count"></small></div>
+      <div id="progress"></div>
+      <div id="card"></div>
+      <div class="row">
+        <button id="undo" aria-label="Kumoa viimeinen askel">↶　Kumoa</button>
+        <button id="next"></button>
+      </div>
+    </section>
+    <section class="panel score">
+      <div class="row"><strong>Pisteet</strong><b id="total"></b></div>
+      <div id="targets"></div>
+      <div class="row"><small>Numeroruudut</small><span id="points"></span></div>
+      <div class="row"><small>Käymättömät ruudut</small><span id="minus"></span></div>
+    </section>
+  </aside>
+</main>
+<dialog id="instructions">
+  <h2>Näin pelaat</h2>
+  <p>Jatka reittiä mustasta pisteestä valitsemalla viereinen ruutu. Katkoviiva näyttää mahdolliset askeleet. Käytä kortin värit haluamassasi järjestyksessä, kukin enintään niin monta kertaa kuin kortissa näkyy.</p>
+  <p>Voit jatkaa kummasta päästä tahansa, mutta vain yhdestä päästä kierroksen aikana. Samaan ruutuun ei voi palata. Voit jättää värejä käyttämättä tai ohittaa koko kierroksen.</p>
+  <p>Yksinpelissä uusi ennätysnumero antaa täydet pisteet. Aiemmin saavutettua suurinta numeroa pienempi luku antaa puolet ylöspäin pyöristettynä. Jokainen käymätön ruutu maksaa yhden pisteen 15 kierroksen jälkeen.</p>
+  <p>Moninpelissä jokainen pelaa saman kortin omalla laitteellaan. Vahvista siirtosi painamalla Valmis tai ohita kierros. Numeron ensimmäisenä saavuttaneet saavat täydet pisteet myös samalla kierroksella. Myöhemmin siitä saa puolet ylöspäin pyöristettynä.</p>
+  <p>Laudalla näkyy ruudun tämänhetkinen pistearvo. Musta rengas merkitsee puolitettua arvoa. Tummassa ympyrässä näkyvät jo ansaitut pisteet. Pisterivillä alkuperäiset numerot säilyvät ja puolitetut arvot tunnistaa oranssista kehyksestä.</p>
+  <p>Polku käyttää arvottua lautaa ja omaa 15 kortin pakkaa. Valkoinen ja harmaa ovat eri värejä.</p>
+  <form method="dialog"><button>Selvä</button></form>
+</dialog>
+<dialog id="confirm">
+  <h2>Arvotaanko uusi lauta?</h2>
+  <p>Keskeneräinen peli päättyy ja kortit sekoitetaan.</p>
+  <form method="dialog" class="row"><button>Peruuta</button><button id="fresh">Uusi peli</button></form>
+</dialog>
+<dialog id="lobby">
+  <div class="row"><h2 id="roomTitle">Moninpeli</h2><button id="dismiss" aria-label="Sulje">×</button></div>
+  <section id="entry">
+    <p>2–4 pelaajaa · Jokainen omalla laitteellaan samassa palvelinosoitteessa.</p>
+    <label>Nimesi<input id="nickname" maxlength="18" autocomplete="nickname" placeholder="Pelaajan nimi"></label>
+    <button id="create">Luo huone</button>
+    <hr>
+    <label>Huonekoodi<input id="pin" maxlength="6" inputmode="numeric" placeholder="6 numeroa"></label>
+    <button id="join">Liity huoneeseen</button>
+  </section>
+  <section id="room" hidden>
+    <canvas id="inviteQR" hidden role="img" aria-label="Skannaa huoneen QR-koodi puhelimen kameralla"></canvas>
+    <p id="roomInfo"></p>
+    <div id="people"></div>
+    <button id="start">Aloita peli</button>
+    <button id="leave">Poistu huoneesta</button>
+  </section>
+  <div role="alert" id="error"></div>
+</dialog>
+<script src="board.js"></script>
+<script src="game.js"></script>
+<script src="online.js"></script>
+</html>

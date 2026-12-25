@@ -1,0 +1,80 @@
+*{box-sizing:border-box}
+:root{font:16px 'Segoe UI',sans-serif;color:#f5f8ff;background:#101924;--mint:#7beac2;--line:#344253;--muted:#b3c2d4}
+body{margin:auto;max-width:1180px;padding:0 4vw;min-height:100svh;background:radial-gradient(ellipse at 30% 45%,#1d3344,transparent 58%)}
+header,.row,#card,#targets,#progress{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{font-weight:750;font-size:28px;letter-spacing:-1px;padding:22px 0;border-bottom:1px solid var(--line)}
+header img{margin-left:-6px}
+button{font:600 15px 'Segoe UI',sans-serif;color:inherit;background:#233143;border:1px solid #405065;cursor:pointer;padding:0 16px;height:46px;border-radius:13px;touch-action:manipulation}
+button:hover:enabled{filter:brightness(1.13)}
+button:disabled{opacity:.45;cursor:default}
+#multi{margin-left:auto;color:var(--mint)}
+#help{background:transparent;border:none}
+#help span{display:inline-grid;place-items:center;border:1.6px solid;border-radius:50%;width:19px;height:19px;margin-right:4px}
+main{display:grid;grid-template-columns:1fr minmax(325px,35%);align-items:center;gap:5%;padding:5vh 0}
+.field{text-align:center}
+svg{display:block;width:100%;max-height:calc(100svh - 200px);margin:auto;filter:drop-shadow(0 10px 12px #0003)}
+svg text{font:bold 22px 'Segoe UI',sans-serif}
+[data-id]{cursor:pointer;touch-action:manipulation}
+[data-id]:hover polygon,[data-id]:focus polygon{fill:#fff5}
+#hint{color:var(--muted);font-size:15px;margin-top:22px}
+aside{display:grid;gap:18px}
+.panel,dialog{background:#1b2736;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 10px 35px #06101a33}
+strong{font-size:20px;letter-spacing:-.4px}
+small{font-size:14px;color:var(--muted)}
+#progress{margin-top:16px;gap:4px}
+i{flex:1;height:5px;border-radius:4px;background:#374659}
+.lit,#next,form button:last-child{background:var(--mint);color:#10262a;border:none}
+#card{justify-content:center;height:124px}
+#card span{display:grid;place-items:center;width:18%;aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);color:black;font-size:26px}
+.used{opacity:.4}
+#next{flex:1}
+b{font-size:29px;color:var(--mint)}
+#targets{gap:4px;margin:18px 0;border-bottom:1px solid var(--line);padding-bottom:20px}
+#targets span{display:grid;place-items:center;border:1px solid #465569;border-radius:8px;flex:1;height:34px;font-weight:600}
+.score .row+.row{margin-top:10px}
+#points{color:var(--mint)}
+#minus{color:#ffa69e}
+dialog{width:min(92vw,460px);color:inherit;line-height:1.5}
+dialog::backdrop{background:#070e19cc}
+h2{margin:0}
+@media(max-width:800px){
+ body{padding:0 12px;max-width:540px}
+ header{padding:10px 0;font-size:23px;gap:5px}
+ header img{width:37px}
+ header button{height:38px;padding:0 10px;font-size:13px}
+ main{display:flex;flex-direction:column;gap:12px;padding:14px 0}
+ .field,aside{width:100%}
+ svg{max-height:52svh}
+ #hint{margin-top:10px;font-size:13px}
+ aside{gap:10px}
+ .panel{padding:14px 17px;border-radius:18px}
+ #card{height:78px}
+ #card span{max-width:46px}
+ #progress{margin-top:9px}
+ #targets{margin:8px 0;padding-bottom:10px}
+ strong{font-size:17px}
+}
+
+#lobby input,#lobby section>button{display:block;width:100%;margin:8px 0 15px}
+#lobby [hidden]{display:none!important}
+#inviteQR{display:block;width:min(222px,100%,34svh);height:auto;margin:14px auto 0;border-radius:10px;image-rendering:pixelated}
+#inviteQR:not([hidden]) + #roomInfo{text-align:center;font-size:15px;margin:10px auto}
+#entry.invited #create,#entry.invited hr{display:none}
+#lobby input{font-size:16px;padding:12px;border:1px solid #536478;color:white;background:#101924;border-radius:10px}
+#lobby hr{margin:22px 0;border:0;border-top:1px solid var(--line)}
+#start,#create{background:var(--mint);color:#10262a}
+#notice,#error{color:#ffac98;text-align:center}
+#people .row,#standings .row{padding:5px 0;overflow-wrap:anywhere}
+#standings strong{color:var(--mint);font-size:17px}
+#standings{padding:14px 20px}
+#targets .half{border:2px solid #ffac68;color:#ffbe87}
+#targets .lit.half{color:#10262a}
+@media(max-width:540px){
+ header{font-size:19px}
+ header button{padding:0 7px;font-size:12px}
+ #help{font-size:0;padding:0 2px}
+ #help span{font-size:14px;margin:0}
+ header img{width:30px}
+ #standings{order:1}
+}
+@media(max-width:360px){header img{display:none}}
