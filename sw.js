@@ -1,4 +1,4 @@
-const version='polku-v10'
+const version='polku-v10-net1'
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll([
   './','./index.html','./style.css','./board.js','./game.js','./online.js','./app.webmanifest','./icon192.png','./icon512.png'
 ]))))
